@@ -263,6 +263,9 @@ class ComponentImpl extends ComponentBase {
     }
 
     private override function validateComponentInternal(nextFrame:Bool = true) {
+        if (_destroyed) {
+            return;
+        }
         super.validateComponentInternal(nextFrame);
         markRenderDirty();
     }
@@ -486,6 +489,9 @@ class ComponentImpl extends ComponentBase {
     // Style
     //***********************************************************************************************************
     private override function applyStyle(style:Style) {
+        if (_destroyed || _surface == null || style == null) {
+            return;
+        }
         if (style.opacity != null) {
             applyAlpha(style.opacity);
         } else if (_surface.alpha != 1) {
@@ -504,6 +510,9 @@ class ComponentImpl extends ComponentBase {
     }
 
     private function applyAlpha(value:Float) {
+        if (_surface == null) {
+            return;
+        }
         _surface.alpha = value;
         if (hasTextDisplay()) {
             getTextDisplay().tf.alpha = value;
