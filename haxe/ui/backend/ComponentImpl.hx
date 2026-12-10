@@ -533,6 +533,9 @@ class ComponentImpl extends ComponentBase {
     }
 
     public override function set_alpha(alpha:Float):Float {
+        if (_destroyed || _surface == null) {
+            return alpha;
+        }
         _surface.alpha = alpha;
         if (hasTextDisplay()) {
             getTextDisplay().tf.alpha = alpha;
