@@ -18,6 +18,11 @@ class FlxTextInput extends TextBase {
 
     private var tf:FlxInputText;
 
+    public var field(get, never):FlxInputText;
+    private inline function get_field():FlxInputText {
+        return tf;
+    }
+
     public function new() {
         super();
         tf = new FlxInputText(0, 0, 0, null, 8, FlxColor.BLACK, FlxColor.TRANSPARENT);

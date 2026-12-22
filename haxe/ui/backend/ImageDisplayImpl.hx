@@ -11,9 +11,23 @@ class ImageDisplayImpl extends ImageBase {
         this.active = false;
     }
     
+    private function hasPicture():Bool {
+        return _imageInfo != null && _frame != null && graphic != null && !graphic.isDestroyed;
+    }
+
+    override public function draw():Void {
+        if (hasPicture()) {
+            super.draw();
+        }
+    }
+
     private override function validateData():Void {
-        if (_imageInfo != null) {
-            frames = FlxImageFrame.fromFrame(_imageInfo.data);
+        if (_imageInfo != null && _imageInfo.data != null && _imageInfo.width > 0 && _imageInfo.height > 0) {
+            var source = _imageInfo.data;
+            if (source.parent == null || source.parent.isDestroyed) {
+                return;
+            }
+            frames = FlxImageFrame.fromFrame(source);
             
             aspectRatio = _imageInfo.width / _imageInfo.height;
 
@@ -22,6 +36,9 @@ class ImageDisplayImpl extends ImageBase {
     }
     
     private override function validateDisplay() {
+        if (_imageInfo == null || _imageInfo.width <= 0 || _imageInfo.height <= 0) {
+            return;
+        }
         var scaleX:Float = _imageWidth / (_imageInfo.width / Toolkit.scaleX);
         var scaleY:Float = _imageHeight / (_imageInfo.height / Toolkit.scaleY);
         scale.set(scaleX, scaleY);

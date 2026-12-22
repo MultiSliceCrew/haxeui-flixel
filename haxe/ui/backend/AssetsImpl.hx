@@ -19,9 +19,11 @@ class AssetsImpl extends AssetsBase {
         var graphic:FlxGraphic = null;
         var frame:FlxFrame = null;
         
-        if (Assets.exists(resourceId)) {
+        if (resourceId != null && resourceId.length > 0 && Assets.exists(resourceId)) {
             graphic = FlxGraphic.fromAssetKey(resourceId);
-            frame = FlxImageFrame.fromGraphic(graphic).frame;            
+            if (graphic != null && graphic.width > 0 && graphic.height > 0) {
+                frame = FlxImageFrame.fromGraphic(graphic).frame;
+            }
         }
         
         if (frame != null) {
