@@ -87,7 +87,13 @@ class StateHelper {
         return false;
     }
     
+    /**
+     * The cameras that a component is drawn on: the ones of the group that has it, or its own ones.
+     */
     public static function findCameras(member:FlxBasic, group:FlxTypedGroup<FlxBasic> = null):Array<FlxCamera> {
+        if (member == null) {
+            return null;
+        }
         if (group == null) {
             group = currentState;
         }
@@ -96,14 +102,30 @@ class StateHelper {
             return null;
         }
         
-        for (m in group.members) {
-            if (m != null && m.cameras != null && m.cameras.length > 0) {
-                if (m == member || ((m is FlxTypedGroup) && hasMember(member, cast m))) {
+        if (group.members.indexOf(member) < 0) {
+            for (m in group.members) {
+                if (m != null && (m is FlxTypedGroup) && isInside(member, cast m)) {
                     return m.cameras;
                 }
             }
         }
         
-        return null;
+        var cameras = member.cameras;
+        return cameras != null && cameras.length > 0 ? cameras : null;
+    }
+    
+    private static function isInside(member:FlxBasic, group:FlxTypedGroup<FlxBasic>):Bool {
+        if (group.members == null) {
+            return false;
+        }
+        for (m in group.members) {
+            if (m == null) {
+                continue;
+            }
+            if (m == member || ((m is FlxTypedGroup) && isInside(member, cast m))) {
+                return true;
+            }
+        }
+        return false;
     }
 }
