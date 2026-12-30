@@ -16,6 +16,8 @@ class FlxTextInput extends TextBase {
     private static inline var PADDING_X:Int = 4;
     private static inline var PADDING_Y:Int = 2;
 
+    public var literalText:Bool = false;
+
     private var tf:FlxInputText;
 
     public var field(get, never):FlxInputText;
@@ -109,8 +111,8 @@ class FlxTextInput extends TextBase {
 
     private override function validateData() {
         if (_text != null) {
-            if (_dataSource == null) {
-                tf.text = normalizeText(_text);
+            if (_dataSource == null && _text != tf.text) {
+                tf.text = literalText ? _text : normalizeText(_text);
             }
         }
 
